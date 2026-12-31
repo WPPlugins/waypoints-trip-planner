@@ -24,6 +24,8 @@ class ComposerStaticInite6de3e47ce2ee563e11d2eb98d71ac8f
         'Acodebeard\\PlanYourDay\\Activator' => __DIR__ . '/../..' . '/src/Activator.php',
         'Acodebeard\\PlanYourDay\\Admin\\SettingsPage' => __DIR__ . '/../..' . '/src/Admin/SettingsPage.php',
         'Acodebeard\\PlanYourDay\\Deactivator' => __DIR__ . '/../..' . '/src/Deactivator.php',
+        'Acodebeard\\PlanYourDay\\Frontend\\AddToWaypointsBlock' => __DIR__ . '/../..' . '/src/Frontend/AddToWaypointsBlock.php',
+        'Acodebeard\\PlanYourDay\\Frontend\\CrossPageWaypoints' => __DIR__ . '/../..' . '/src/Frontend/CrossPageWaypoints.php',
         'Acodebeard\\PlanYourDay\\Frontend\\FrontendAssets' => __DIR__ . '/../..' . '/src/Frontend/FrontendAssets.php',
         'Acodebeard\\PlanYourDay\\Frontend\\InitialPlannerHydration' => __DIR__ . '/../..' . '/src/Frontend/InitialPlannerHydration.php',
         'Acodebeard\\PlanYourDay\\Frontend\\InterfaceCopy' => __DIR__ . '/../..' . '/src/Frontend/InterfaceCopy.php',

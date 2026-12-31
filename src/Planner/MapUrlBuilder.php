@@ -46,7 +46,7 @@ final class MapUrlBuilder {
 		return $url . '#' . sanitize_key( $section_id );
 	}
 
-	public function build_embed_search_url( string $embed_api_key, string $query ): string {
+	public function build_embed_search_url( string $embed_api_key, string $query, string $center = '' ): string {
 		$embed_api_key = trim( $embed_api_key );
 		$query         = trim( $query );
 
@@ -54,13 +54,16 @@ final class MapUrlBuilder {
 			return '';
 		}
 
-		return add_query_arg(
-			[
-				'key' => $embed_api_key,
-				'q'   => $query,
-			],
-			'https://www.google.com/maps/embed/v1/search'
-		);
+		$params = [
+			'key' => $embed_api_key,
+			'q'   => $query,
+		];
+		if ( '' !== $center ) {
+			$params['center'] = $center;
+			$params['zoom']   = '14';
+		}
+
+		return $this->google_url( 'https://www.google.com/maps/embed/v1/search', $params );
 	}
 
 	public function build_search_handoff_url( string $query ): string {
@@ -70,16 +73,20 @@ final class MapUrlBuilder {
 			return '';
 		}
 
-		return add_query_arg(
+		return $this->google_url(
+			'https://www.google.com/maps/search/',
 			[
 				'api'   => '1',
 				'query' => $query,
-			],
-			'https://www.google.com/maps/search/'
+			]
 		);
 	}
 
-	public function build_embed_directions_url( string $embed_api_key, string $origin, array $waypoints ): string {
+	public static function normalize_travel_mode( mixed $mode ): string {
+		return 'driving' === $mode ? 'driving' : 'walking';
+	}
+
+	public function build_embed_directions_url( string $embed_api_key, string $origin, array $waypoints, string $travel_mode = 'walking' ): string {
 		$embed_api_key = trim( $embed_api_key );
 		$origin        = trim( $origin );
 		$waypoints     = $this->valid_waypoints( $waypoints );
@@ -93,7 +100,7 @@ final class MapUrlBuilder {
 			'key'         => $embed_api_key,
 			'origin'      => $origin,
 			'destination' => 'place_id:' . $destination['id'],
-			'mode'        => 'walking',
+			'mode'        => self::normalize_travel_mode( $travel_mode ),
 		];
 
 		$intermediates = count( $waypoints ) > 1 ? array_slice( $waypoints, 0, -1 ) : [];
@@ -110,10 +117,10 @@ final class MapUrlBuilder {
 			);
 		}
 
-		return add_query_arg( $params, 'https://www.google.com/maps/embed/v1/directions' );
+		return $this->google_url( 'https://www.google.com/maps/embed/v1/directions', $params );
 	}
 
-	public function build_directions_handoff_url( ?string $origin, array $waypoints ): string {
+	public function build_directions_handoff_url( ?string $origin, array $waypoints, string $travel_mode = 'walking' ): string {
 		$waypoints = $this->valid_waypoints( $waypoints );
 
 		if ( [] === $waypoints ) {
@@ -125,7 +132,7 @@ final class MapUrlBuilder {
 			'api'                  => '1',
 			'destination'          => '' !== $destination['address'] ? $destination['address'] : $destination['label'],
 			'destination_place_id' => $destination['id'],
-			'travelmode'           => 'walking',
+			'travelmode'           => self::normalize_travel_mode( $travel_mode ),
 		];
 		$origin      = null === $origin ? '' : trim( $origin );
 
@@ -156,7 +163,11 @@ final class MapUrlBuilder {
 			);
 		}
 
-		return add_query_arg( $params, 'https://www.google.com/maps/dir/' );
+		return $this->google_url( 'https://www.google.com/maps/dir/', $params );
+	}
+
+	private function google_url( string $endpoint, array $params ): string {
+		return $endpoint . '?' . http_build_query( $params, '', '&', PHP_QUERY_RFC3986 );
 	}
 
 	private function valid_waypoints( array $waypoints ): array {

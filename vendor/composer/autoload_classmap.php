@@ -9,6 +9,8 @@ return array(
     'Acodebeard\\PlanYourDay\\Activator' => $baseDir . '/src/Activator.php',
     'Acodebeard\\PlanYourDay\\Admin\\SettingsPage' => $baseDir . '/src/Admin/SettingsPage.php',
     'Acodebeard\\PlanYourDay\\Deactivator' => $baseDir . '/src/Deactivator.php',
+    'Acodebeard\\PlanYourDay\\Frontend\\AddToWaypointsBlock' => $baseDir . '/src/Frontend/AddToWaypointsBlock.php',
+    'Acodebeard\\PlanYourDay\\Frontend\\CrossPageWaypoints' => $baseDir . '/src/Frontend/CrossPageWaypoints.php',
     'Acodebeard\\PlanYourDay\\Frontend\\FrontendAssets' => $baseDir . '/src/Frontend/FrontendAssets.php',
     'Acodebeard\\PlanYourDay\\Frontend\\InitialPlannerHydration' => $baseDir . '/src/Frontend/InitialPlannerHydration.php',
     'Acodebeard\\PlanYourDay\\Frontend\\InterfaceCopy' => $baseDir . '/src/Frontend/InterfaceCopy.php',
